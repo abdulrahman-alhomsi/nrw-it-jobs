@@ -2,7 +2,7 @@
 
 Welche IT-Berufe werden in Nordrhein-Westfalen gesucht, in welchen Städten, und wo haben Quereinsteiger die besten Chancen?
 
-Dieses Projekt sammelt Stellenanzeigen über die öffentliche **Jobsuche-API der Bundesagentur für Arbeit**, bereinigt sie, analysiert sie mit **SQL** und stellt die Ergebnisse als **Excel-Bericht** und **interaktives Dashboard** dar.
+Dieses Projekt sammelt Stellenanzeigen über die öffentliche **Jobsuche-API der Bundesagentur für Arbeit**, bereinigt sie, analysiert sie mit **SQL** und stellt die Ergebnisse als **Excel-Bericht**, **interaktives Web-Dashboard** und **Power-BI-Bericht** dar.
 
 🔗 **Live-Dashboard:** https://abdulrahman-alhomsi.github.io/nrw-it-jobs/
 
@@ -37,6 +37,21 @@ Dieses Projekt sammelt Stellenanzeigen über die öffentliche **Jobsuche-API der
 | 2 | `02_bereinigen_und_analysieren.py` | Bereinigung, 8 SQL-Analysen (`sql/analysen.sql`), CSV-Export und Diagramme |
 | 3 | `03_excel_export.py` | Formatierter Excel-Bericht mit einem Tabellenblatt pro Analyse und Filtern |
 | 4 | `04_dashboard_erstellen.py` | Interaktives HTML-Dashboard mit durchsuchbarer Anzeigentabelle (`docs/index.html`) |
+| 5 | `05_powerbi_export.py` + `NRW_IT_Stellenmarkt.pbix` | Export für Power BI und Bericht mit DAX-Measures, KPI-Karten und verknüpften Diagrammen |
+
+## Power-BI-Bericht
+
+![Power-BI-Dashboard](ergebnisse/07_powerbi_dashboard.png)
+
+Der Bericht `NRW_IT_Stellenmarkt.pbix` (Power BI Desktop) enthält:
+
+- **Power Query:** Import der CSV-Datei, Datentypen für Datum und Kennzeichen (0/1)
+- **DAX-Measures:**
+  - `Anzeigen = COUNTROWS(powerbi_daten)`
+  - `Arbeitgeber Anzahl = DISTINCTCOUNT(powerbi_daten[Arbeitgeber])`
+  - `Homeoffice % = DIVIDE(SUM(powerbi_daten[Homeoffice]), [Anzeigen])`
+  - `Quereinstieg % = DIVIDE(SUM(powerbi_daten[Quereinstieg]), [Anzeigen])`
+- **Visualisierungen:** KPI-Karten, Anzeigen nach Stadt, Anzeigen nach Berufsfeld, Top-Arbeitgeber, alle Diagramme gegenseitig gefiltert (Cross-Filtering)
 
 ## Herausforderungen und Lösungen
 
@@ -47,7 +62,7 @@ Dieses Projekt sammelt Stellenanzeigen über die öffentliche **Jobsuche-API der
 
 ## Technologien
 
-Python · SQLite · SQL · pandas · matplotlib · openpyxl · Chart.js · REST-API · Git
+Python · SQLite · SQL · pandas · matplotlib · openpyxl · Chart.js · Power BI (Power Query, DAX) · REST-API · Git
 
 ## Selbst ausführen
 
@@ -57,6 +72,7 @@ python 01_daten_sammeln.py
 python 02_bereinigen_und_analysieren.py
 python 03_excel_export.py
 python 04_dashboard_erstellen.py
+python 05_powerbi_export.py   # danach NRW_IT_Stellenmarkt.pbix in Power BI Desktop öffnen
 ```
 
 ## Projektstruktur
@@ -67,6 +83,8 @@ nrw-it-jobs/
 ├── 02_bereinigen_und_analysieren.py
 ├── 03_excel_export.py
 ├── 04_dashboard_erstellen.py
+├── 05_powerbi_export.py
+├── NRW_IT_Stellenmarkt.pbix  # Power-BI-Bericht
 ├── sql/analysen.sql          # alle SQL-Abfragen
 ├── ergebnisse/               # Diagramme, CSV-Dateien, Excel-Bericht
 ├── docs/index.html           # Dashboard (GitHub Pages)
